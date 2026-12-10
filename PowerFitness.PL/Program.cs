@@ -39,6 +39,7 @@ namespace PowerFitness.PL
                 options.AccessDeniedPath = "/Account/AccessDenied";
             });
 
+            builder.Services.AddAutoMapper(typeof(PowerFitness.BLL.MappingProfile).Assembly);
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
@@ -49,6 +50,8 @@ namespace PowerFitness.PL
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
+            builder.Services.AddScoped<IBookingService, BookingService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
             var app = builder.Build();
