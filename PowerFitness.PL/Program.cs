@@ -64,7 +64,7 @@ namespace PowerFitness.PL
                 var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
                 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
                 var seedPath = Path.Combine(env.WebRootPath, "Files");
-                await db.Database.EnsureCreatedAsync();
+                await db.Database.MigrateAsync();
                 await PowerFitnessDataSeeding.SeedAsync(db, seedPath, logger);
                 await IdentityDataSeeding.SeedAsync(roleManager, userManager, logger);
             }
