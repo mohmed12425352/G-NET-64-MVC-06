@@ -7,6 +7,7 @@ using PowerFitness.DAL.Entities;
 using PowerFitness.DAL.Repositories.Classes;
 using PowerFitness.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace PowerFitness.PL
@@ -17,7 +18,10 @@ namespace PowerFitness.PL
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             builder.Services.AddDbContext<PowerFitnessDbContext>(options =>
             {
